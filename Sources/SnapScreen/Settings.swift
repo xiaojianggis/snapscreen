@@ -5,6 +5,13 @@ enum Settings {
     private static let defaults = UserDefaults.standard
     private static let autoSaveKey = "autoSaveToFolder"
     private static let saveFolderKey = "saveFolderPath"
+    private static let openEditorKey = "openEditorAfterCapture"
+
+    /// When on (the default), the annotation editor opens after every capture.
+    static var openEditorAfterCapture: Bool {
+        get { defaults.object(forKey: openEditorKey) as? Bool ?? true }
+        set { defaults.set(newValue, forKey: openEditorKey) }
+    }
 
     /// When on, every screenshot is also written to `saveFolder` automatically
     /// (it is always copied to the clipboard either way).
