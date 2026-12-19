@@ -217,8 +217,8 @@ extension AppDelegate {
         main.addItem(submenuItem(fileMenu, title: "File"))
 
         let editMenu = NSMenu(title: "Edit")
-        editMenu.addItem(NSMenuItem(title: "Undo", action: Selector(("undo:")), keyEquivalent: "z"))
-        let redo = NSMenuItem(title: "Redo", action: Selector(("redo:")), keyEquivalent: "z")
+        editMenu.addItem(NSMenuItem(title: "Undo", action: #selector(EditorCanvasView.undo(_:)), keyEquivalent: "z"))
+        let redo = NSMenuItem(title: "Redo", action: #selector(EditorCanvasView.redo(_:)), keyEquivalent: "z")
         redo.keyEquivalentModifierMask = [.command, .shift]
         editMenu.addItem(redo)
         editMenu.addItem(.separator())
