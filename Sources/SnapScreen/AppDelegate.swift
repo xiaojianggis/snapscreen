@@ -209,8 +209,8 @@ extension AppDelegate {
         main.addItem(submenuItem(appMenu, title: "SnapScreen"))
 
         let fileMenu = NSMenu(title: "File")
-        fileMenu.addItem(NSMenuItem(title: "Save", action: Selector(("saveDocument:")), keyEquivalent: "s"))
-        let saveAs = NSMenuItem(title: "Save As…", action: Selector(("saveDocumentAs:")), keyEquivalent: "s")
+        fileMenu.addItem(NSMenuItem(title: "Save", action: #selector(EditorWindow.saveDocument(_:)), keyEquivalent: "s"))
+        let saveAs = NSMenuItem(title: "Save As…", action: #selector(EditorWindow.saveDocumentAs(_:)), keyEquivalent: "s")
         saveAs.keyEquivalentModifierMask = [.command, .shift]
         fileMenu.addItem(saveAs)
         fileMenu.addItem(NSMenuItem(title: "Close", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w"))
